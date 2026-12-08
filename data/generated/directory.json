@@ -1,0 +1,326 @@
+[
+ {
+  "user": "ayesha.hussain",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "omar.ahmed",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "amna.chaudhry",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "saad.sharma",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "bilal.aziz",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "fatima.smith",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "nadia.khan",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "hassan.farooq",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "sana.sheikh",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "fatima.sheikh",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "rabia.chaudhry",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "hamza.patel",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "sara.nasser",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "emma.farooq",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "hira.smith",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "yusuf.qureshi",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "nadia.smith",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "ahmed.hussain",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "waqar.qureshi",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "noor.smith",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "noor.patel",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "tariq.haddad",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "hamza.farooq",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "zainab.sheikh",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "james.khan",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "raj.rahman",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "iqra.sheikh",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "raj.butt",
+  "role": "staff",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "iqra.qureshi",
+  "role": "engineer",
+  "home_country": "PK",
+  "utc_offset": 5
+ },
+ {
+  "user": "zainab.patel",
+  "role": "engineer",
+  "home_country": "PK",
+  "utc_offset": 5
+ },
+ {
+  "user": "huma.ahmed",
+  "role": "engineer",
+  "home_country": "PK",
+  "utc_offset": 5
+ },
+ {
+  "user": "ayesha.farooq",
+  "role": "engineer",
+  "home_country": "PK",
+  "utc_offset": 5
+ },
+ {
+  "user": "kamran.patel",
+  "role": "engineer",
+  "home_country": "PK",
+  "utc_offset": 5
+ },
+ {
+  "user": "ali.aziz",
+  "role": "engineer",
+  "home_country": "PK",
+  "utc_offset": 5
+ },
+ {
+  "user": "zainab.smith",
+  "role": "engineer",
+  "home_country": "PK",
+  "utc_offset": 5
+ },
+ {
+  "user": "hira.iqbal",
+  "role": "engineer",
+  "home_country": "PK",
+  "utc_offset": 5
+ },
+ {
+  "user": "ahmed.haddad",
+  "role": "engineer",
+  "home_country": "PK",
+  "utc_offset": 5
+ },
+ {
+  "user": "omar.iqbal",
+  "role": "engineer",
+  "home_country": "PK",
+  "utc_offset": 5
+ },
+ {
+  "user": "farah.nasser",
+  "role": "engineer",
+  "home_country": "PK",
+  "utc_offset": 5
+ },
+ {
+  "user": "faisal.mansoori",
+  "role": "engineer",
+  "home_country": "PK",
+  "utc_offset": 5
+ },
+ {
+  "user": "mehwish.smith",
+  "role": "engineer",
+  "home_country": "PK",
+  "utc_offset": 5
+ },
+ {
+  "user": "maryam.malik",
+  "role": "engineer",
+  "home_country": "PK",
+  "utc_offset": 5
+ },
+ {
+  "user": "fatima.haddad",
+  "role": "admin",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "omar.haddad",
+  "role": "admin",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "huma.nasser",
+  "role": "admin",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "kamran.sharma",
+  "role": "admin",
+  "home_country": "PK",
+  "utc_offset": 5
+ },
+ {
+  "user": "waqar.farooq",
+  "role": "admin",
+  "home_country": "PK",
+  "utc_offset": 5
+ },
+ {
+  "user": "amna.hussain",
+  "role": "contractor",
+  "home_country": "GB",
+  "utc_offset": 0
+ },
+ {
+  "user": "yusuf.raza",
+  "role": "contractor",
+  "home_country": "GB",
+  "utc_offset": 0
+ },
+ {
+  "user": "imran.siddiqui",
+  "role": "contractor",
+  "home_country": "IN",
+  "utc_offset": 5.5
+ },
+ {
+  "user": "ahmed.sheikh",
+  "role": "contractor",
+  "home_country": "IN",
+  "utc_offset": 5.5
+ },
+ {
+  "user": "svc_backup",
+  "role": "service",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "svc_deploy",
+  "role": "service",
+  "home_country": "AE",
+  "utc_offset": 4
+ },
+ {
+  "user": "svc_monitor",
+  "role": "service",
+  "home_country": "AE",
+  "utc_offset": 4
+ }
+]

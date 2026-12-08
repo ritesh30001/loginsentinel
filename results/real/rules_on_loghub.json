@@ -1,0 +1,232 @@
+[
+ {
+  "rule": "R1",
+  "technique": "T1110.001",
+  "severity": "high",
+  "entity_type": "ip",
+  "entity": "112.95.230.3",
+  "start": "2016-12-10T07:27:52",
+  "end": "2016-12-10T07:28:51",
+  "detail": "10 failures in 5 min"
+ },
+ {
+  "rule": "R4",
+  "technique": "T1110",
+  "severity": "high",
+  "entity_type": "user",
+  "entity": "root",
+  "start": "2016-12-10T07:27:52",
+  "end": "2016-12-10T07:34:23",
+  "detail": "10 failures in 10 min"
+ },
+ {
+  "rule": "R1",
+  "technique": "T1110.001",
+  "severity": "high",
+  "entity_type": "ip",
+  "entity": "5.188.10.180",
+  "start": "2016-12-10T08:24:35",
+  "end": "2016-12-10T08:26:24",
+  "detail": "10 failures in 5 min"
+ },
+ {
+  "rule": "R2",
+  "technique": "T1110.003",
+  "severity": "high",
+  "entity_type": "ip",
+  "entity": "5.188.10.180",
+  "start": "2016-12-10T08:24:35",
+  "end": "2016-12-10T08:26:24",
+  "detail": "5 distinct users failed in 15 min"
+ },
+ {
+  "rule": "R3",
+  "technique": "T1110.004",
+  "severity": "medium",
+  "entity_type": "ip",
+  "entity": "5.188.10.180",
+  "start": "2016-12-10T08:24:35",
+  "end": "2016-12-10T08:26:24",
+  "detail": "5 invalid users in 10 min"
+ },
+ {
+  "rule": "R4",
+  "technique": "T1110",
+  "severity": "high",
+  "entity_type": "user",
+  "entity": "admin",
+  "start": "2016-12-10T08:24:58",
+  "end": "2016-12-10T08:33:31",
+  "detail": "10 failures in 10 min"
+ },
+ {
+  "rule": "R1",
+  "technique": "T1110.001",
+  "severity": "high",
+  "entity_type": "ip",
+  "entity": "103.99.0.122",
+  "start": "2016-12-10T09:11:21",
+  "end": "2016-12-10T09:12:44",
+  "detail": "10 failures in 5 min"
+ },
+ {
+  "rule": "R2",
+  "technique": "T1110.003",
+  "severity": "high",
+  "entity_type": "ip",
+  "entity": "103.99.0.122",
+  "start": "2016-12-10T09:11:21",
+  "end": "2016-12-10T09:12:44",
+  "detail": "5 distinct users failed in 15 min"
+ },
+ {
+  "rule": "R3",
+  "technique": "T1110.004",
+  "severity": "medium",
+  "entity_type": "ip",
+  "entity": "103.99.0.122",
+  "start": "2016-12-10T09:11:21",
+  "end": "2016-12-10T09:12:44",
+  "detail": "5 invalid users in 10 min"
+ },
+ {
+  "rule": "R1",
+  "technique": "T1110.001",
+  "severity": "high",
+  "entity_type": "ip",
+  "entity": "185.190.58.151",
+  "start": "2016-12-10T09:07:23",
+  "end": "2016-12-10T09:12:59",
+  "detail": "10 failures in 5 min"
+ },
+ {
+  "rule": "R4",
+  "technique": "T1110",
+  "severity": "high",
+  "entity_type": "user",
+  "entity": "root",
+  "start": "2016-12-10T09:11:31",
+  "end": "2016-12-10T09:16:55",
+  "detail": "10 failures in 10 min"
+ },
+ {
+  "rule": "R4",
+  "technique": "T1110",
+  "severity": "high",
+  "entity_type": "user",
+  "entity": "admin",
+  "start": "2016-12-10T09:08:40",
+  "end": "2016-12-10T09:18:35",
+  "detail": "10 failures in 10 min"
+ },
+ {
+  "rule": "R10",
+  "technique": "T1110",
+  "severity": "medium",
+  "entity_type": "user",
+  "entity": "admin",
+  "start": "2016-12-10T08:24:58",
+  "end": "2016-12-10T09:18:35",
+  "detail": "failures from 5 distinct IPs in 1 h"
+ },
+ {
+  "rule": "R1",
+  "technique": "T1110.001",
+  "severity": "high",
+  "entity_type": "ip",
+  "entity": "187.141.143.180",
+  "start": "2016-12-10T09:12:48",
+  "end": "2016-12-10T09:20:02",
+  "detail": "10 failures in 5 min"
+ },
+ {
+  "rule": "R2",
+  "technique": "T1110.003",
+  "severity": "high",
+  "entity_type": "ip",
+  "entity": "187.141.143.180",
+  "start": "2016-12-10T09:12:48",
+  "end": "2016-12-10T09:20:02",
+  "detail": "5 distinct users failed in 15 min"
+ },
+ {
+  "rule": "R3",
+  "technique": "T1110.004",
+  "severity": "medium",
+  "entity_type": "ip",
+  "entity": "187.141.143.180",
+  "start": "2016-12-10T09:16:50",
+  "end": "2016-12-10T09:20:02",
+  "detail": "5 invalid users in 10 min"
+ },
+ {
+  "rule": "R3",
+  "technique": "T1110.004",
+  "severity": "medium",
+  "entity_type": "ip",
+  "entity": "183.62.140.253",
+  "start": "2016-12-10T10:54:29",
+  "end": "2016-12-10T10:55:56",
+  "detail": "5 invalid users in 10 min"
+ },
+ {
+  "rule": "R1",
+  "technique": "T1110.001",
+  "severity": "high",
+  "entity_type": "ip",
+  "entity": "183.62.140.253",
+  "start": "2016-12-10T10:54:29",
+  "end": "2016-12-10T11:04:43",
+  "detail": "10 failures in 5 min"
+ },
+ {
+  "rule": "R2",
+  "technique": "T1110.003",
+  "severity": "high",
+  "entity_type": "ip",
+  "entity": "183.62.140.253",
+  "start": "2016-12-10T10:54:29",
+  "end": "2016-12-10T11:04:43",
+  "detail": "5 distinct users failed in 15 min"
+ },
+ {
+  "rule": "R4",
+  "technique": "T1110",
+  "severity": "high",
+  "entity_type": "user",
+  "entity": "root",
+  "start": "2016-12-10T10:54:33",
+  "end": "2016-12-10T11:04:43",
+  "detail": "10 failures in 10 min"
+ },
+ {
+  "rule": "R1",
+  "technique": "T1110.001",
+  "severity": "high",
+  "entity_type": "ip",
+  "entity": "103.99.0.122",
+  "start": "2016-12-10T11:03:39",
+  "end": "2016-12-10T11:04:45",
+  "detail": "10 failures in 5 min"
+ },
+ {
+  "rule": "R2",
+  "technique": "T1110.003",
+  "severity": "high",
+  "entity_type": "ip",
+  "entity": "103.99.0.122",
+  "start": "2016-12-10T11:03:39",
+  "end": "2016-12-10T11:04:45",
+  "detail": "5 distinct users failed in 15 min"
+ },
+ {
+  "rule": "R3",
+  "technique": "T1110.004",
+  "severity": "medium",
+  "entity_type": "ip",
+  "entity": "103.99.0.122",
+  "start": "2016-12-10T11:03:39",
+  "end": "2016-12-10T11:04:45",
+  "detail": "5 invalid users in 10 min"
+ }
+]

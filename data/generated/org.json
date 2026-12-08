@@ -1,0 +1,554 @@
+{
+ "users": [
+  {
+   "name": "ayesha.hussain",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "151.242.56.16",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "omar.ahmed",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "217.138.111.57",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "amna.chaudhry",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "37.252.245.200",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "saad.sharma",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "165.154.108.24",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "bilal.aziz",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "2.16.158.91",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "fatima.smith",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "151.186.96.27",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "nadia.khan",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "66.22.104.189",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "hassan.farooq",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "130.41.165.234",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "sana.sheikh",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "107.155.20.84",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "fatima.sheikh",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "185.93.198.167",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "rabia.chaudhry",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "89.35.65.215",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "hamza.patel",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "20.150.7.52",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "sara.nasser",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "153.76.184.41",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "emma.farooq",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "165.85.92.205",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "hira.smith",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "156.225.107.28",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "yusuf.qureshi",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "185.151.7.75",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "nadia.smith",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "193.31.75.163",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "ahmed.hussain",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "46.245.238.211",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "waqar.qureshi",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "193.107.49.121",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "noor.smith",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "158.94.213.46",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "noor.patel",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "20.20.44.43",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "tariq.haddad",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "184.25.205.183",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "hamza.farooq",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "136.228.218.16",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "zainab.sheikh",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "89.46.85.78",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "james.khan",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "185.224.249.77",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "raj.rahman",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "159.60.170.238",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "iqra.sheikh",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "158.95.246.232",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "raj.butt",
+   "role": "staff",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "185.93.198.46",
+   "rate": 2.0,
+   "pubkey_share": 0.0,
+   "fixed_ip": ""
+  },
+  {
+   "name": "iqra.qureshi",
+   "role": "engineer",
+   "country": "PK",
+   "tz": 5,
+   "home_ip": "149.40.192.33",
+   "rate": 4.0,
+   "pubkey_share": 0.7,
+   "fixed_ip": ""
+  },
+  {
+   "name": "zainab.patel",
+   "role": "engineer",
+   "country": "PK",
+   "tz": 5,
+   "home_ip": "110.38.242.250",
+   "rate": 4.0,
+   "pubkey_share": 0.7,
+   "fixed_ip": ""
+  },
+  {
+   "name": "huma.ahmed",
+   "role": "engineer",
+   "country": "PK",
+   "tz": 5,
+   "home_ip": "103.25.138.24",
+   "rate": 4.0,
+   "pubkey_share": 0.7,
+   "fixed_ip": ""
+  },
+  {
+   "name": "ayesha.farooq",
+   "role": "engineer",
+   "country": "PK",
+   "tz": 5,
+   "home_ip": "144.79.44.234",
+   "rate": 4.0,
+   "pubkey_share": 0.7,
+   "fixed_ip": ""
+  },
+  {
+   "name": "kamran.patel",
+   "role": "engineer",
+   "country": "PK",
+   "tz": 5,
+   "home_ip": "103.247.66.174",
+   "rate": 4.0,
+   "pubkey_share": 0.7,
+   "fixed_ip": ""
+  },
+  {
+   "name": "ali.aziz",
+   "role": "engineer",
+   "country": "PK",
+   "tz": 5,
+   "home_ip": "103.134.3.183",
+   "rate": 4.0,
+   "pubkey_share": 0.7,
+   "fixed_ip": ""
+  },
+  {
+   "name": "zainab.smith",
+   "role": "engineer",
+   "country": "PK",
+   "tz": 5,
+   "home_ip": "210.2.164.94",
+   "rate": 4.0,
+   "pubkey_share": 0.7,
+   "fixed_ip": ""
+  },
+  {
+   "name": "hira.iqbal",
+   "role": "engineer",
+   "country": "PK",
+   "tz": 5,
+   "home_ip": "103.57.170.114",
+   "rate": 4.0,
+   "pubkey_share": 0.7,
+   "fixed_ip": ""
+  },
+  {
+   "name": "ahmed.haddad",
+   "role": "engineer",
+   "country": "PK",
+   "tz": 5,
+   "home_ip": "103.142.126.43",
+   "rate": 4.0,
+   "pubkey_share": 0.7,
+   "fixed_ip": ""
+  },
+  {
+   "name": "omar.iqbal",
+   "role": "engineer",
+   "country": "PK",
+   "tz": 5,
+   "home_ip": "109.66.145.243",
+   "rate": 4.0,
+   "pubkey_share": 0.7,
+   "fixed_ip": ""
+  },
+  {
+   "name": "farah.nasser",
+   "role": "engineer",
+   "country": "PK",
+   "tz": 5,
+   "home_ip": "129.227.228.125",
+   "rate": 4.0,
+   "pubkey_share": 0.7,
+   "fixed_ip": ""
+  },
+  {
+   "name": "faisal.mansoori",
+   "role": "engineer",
+   "country": "PK",
+   "tz": 5,
+   "home_ip": "192.140.147.190",
+   "rate": 4.0,
+   "pubkey_share": 0.7,
+   "fixed_ip": ""
+  },
+  {
+   "name": "mehwish.smith",
+   "role": "engineer",
+   "country": "PK",
+   "tz": 5,
+   "home_ip": "110.34.39.40",
+   "rate": 4.0,
+   "pubkey_share": 0.7,
+   "fixed_ip": ""
+  },
+  {
+   "name": "maryam.malik",
+   "role": "engineer",
+   "country": "PK",
+   "tz": 5,
+   "home_ip": "149.40.228.10",
+   "rate": 4.0,
+   "pubkey_share": 0.7,
+   "fixed_ip": ""
+  },
+  {
+   "name": "fatima.haddad",
+   "role": "admin",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "74.162.235.191",
+   "rate": 6.0,
+   "pubkey_share": 0.8,
+   "fixed_ip": ""
+  },
+  {
+   "name": "omar.haddad",
+   "role": "admin",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "16.217.0.2",
+   "rate": 6.0,
+   "pubkey_share": 0.8,
+   "fixed_ip": ""
+  },
+  {
+   "name": "huma.nasser",
+   "role": "admin",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "31.56.119.38",
+   "rate": 6.0,
+   "pubkey_share": 0.8,
+   "fixed_ip": ""
+  },
+  {
+   "name": "kamran.sharma",
+   "role": "admin",
+   "country": "PK",
+   "tz": 5,
+   "home_ip": "187.15.44.91",
+   "rate": 6.0,
+   "pubkey_share": 0.8,
+   "fixed_ip": ""
+  },
+  {
+   "name": "waqar.farooq",
+   "role": "admin",
+   "country": "PK",
+   "tz": 5,
+   "home_ip": "165.99.89.105",
+   "rate": 6.0,
+   "pubkey_share": 0.8,
+   "fixed_ip": ""
+  },
+  {
+   "name": "amna.hussain",
+   "role": "contractor",
+   "country": "GB",
+   "tz": 0,
+   "home_ip": "194.4.55.29",
+   "rate": 1.5,
+   "pubkey_share": 0.3,
+   "fixed_ip": ""
+  },
+  {
+   "name": "yusuf.raza",
+   "role": "contractor",
+   "country": "GB",
+   "tz": 0,
+   "home_ip": "45.74.12.201",
+   "rate": 1.5,
+   "pubkey_share": 0.3,
+   "fixed_ip": ""
+  },
+  {
+   "name": "imran.siddiqui",
+   "role": "contractor",
+   "country": "IN",
+   "tz": 5.5,
+   "home_ip": "191.96.28.164",
+   "rate": 1.5,
+   "pubkey_share": 0.3,
+   "fixed_ip": ""
+  },
+  {
+   "name": "ahmed.sheikh",
+   "role": "contractor",
+   "country": "IN",
+   "tz": 5.5,
+   "home_ip": "103.115.200.38",
+   "rate": 1.5,
+   "pubkey_share": 0.3,
+   "fixed_ip": ""
+  },
+  {
+   "name": "svc_backup",
+   "role": "service",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "46.31.70.190",
+   "rate": 0,
+   "pubkey_share": 1.0,
+   "fixed_ip": "46.31.70.190"
+  },
+  {
+   "name": "svc_deploy",
+   "role": "service",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "20.174.124.233",
+   "rate": 0,
+   "pubkey_share": 1.0,
+   "fixed_ip": "20.174.124.233"
+  },
+  {
+   "name": "svc_monitor",
+   "role": "service",
+   "country": "AE",
+   "tz": 4,
+   "home_ip": "150.241.229.93",
+   "rate": 0,
+   "pubkey_share": 1.0,
+   "fixed_ip": "150.241.229.93"
+  }
+ ],
+ "office_ips": [
+  "52.123.53.20",
+  "159.254.246.123",
+  "151.241.8.202"
+ ],
+ "servers": {
+  "backup": "46.31.70.190",
+  "ci": "20.174.124.233",
+  "monitor": "150.241.229.93"
+ }
+}

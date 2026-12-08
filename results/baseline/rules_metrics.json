@@ -1,0 +1,24 @@
+{
+ "period": "baseline",
+ "alerts": 73,
+ "detection_rate": 0.0,
+ "detection_by_family": {},
+ "detection_by_type": {},
+ "median_time_to_detect_min": {},
+ "caught_before_compromise": "0/0",
+ "alert_precision": 0.0,
+ "false_alarms": 10,
+ "false_alarms_per_day": 1.0,
+ "false_alarm_causes": {
+  "N1": 7,
+  "N5": 3
+ },
+ "noise_alerts": 63,
+ "alerts_by_rule": {
+  "R10:noise": 44,
+  "R4:noise": 19,
+  "R5:false_alarm": 8,
+  "R1:false_alarm": 1,
+  "R4:false_alarm": 1
+ }
+}
