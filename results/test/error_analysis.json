@@ -1,0 +1,282 @@
+[
+ {
+  "attack_id": "ATK027-A1",
+  "tag": "A1",
+  "family": "classic",
+  "rules": "detected",
+  "model": "detected",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK028-A1",
+  "tag": "A1",
+  "family": "classic",
+  "rules": "before",
+  "model": "detected",
+  "hybrid": "before"
+ },
+ {
+  "attack_id": "ATK029-A1",
+  "tag": "A1",
+  "family": "classic",
+  "rules": "detected",
+  "model": "MISSED",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK030-A1",
+  "tag": "A1",
+  "family": "classic",
+  "rules": "detected",
+  "model": "detected",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK031-A2",
+  "tag": "A2",
+  "family": "classic",
+  "rules": "before",
+  "model": "detected",
+  "hybrid": "before"
+ },
+ {
+  "attack_id": "ATK032-A2",
+  "tag": "A2",
+  "family": "classic",
+  "rules": "detected",
+  "model": "detected",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK033-A2",
+  "tag": "A2",
+  "family": "classic",
+  "rules": "detected",
+  "model": "detected",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK034-A2",
+  "tag": "A2",
+  "family": "classic",
+  "rules": "detected",
+  "model": "detected",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK035-A3",
+  "tag": "A3",
+  "family": "classic",
+  "rules": "detected",
+  "model": "detected",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK036-A3",
+  "tag": "A3",
+  "family": "classic",
+  "rules": "detected",
+  "model": "detected",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK037-A3",
+  "tag": "A3",
+  "family": "classic",
+  "rules": "detected",
+  "model": "detected",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK038-A3",
+  "tag": "A3",
+  "family": "classic",
+  "rules": "detected",
+  "model": "detected",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK039-A4",
+  "tag": "A4",
+  "family": "classic",
+  "rules": "detected",
+  "model": "MISSED",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK040-A4",
+  "tag": "A4",
+  "family": "classic",
+  "rules": "detected",
+  "model": "MISSED",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK041-A4",
+  "tag": "A4",
+  "family": "classic",
+  "rules": "detected",
+  "model": "MISSED",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK042-A4",
+  "tag": "A4",
+  "family": "classic",
+  "rules": "detected",
+  "model": "MISSED",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK043-E1",
+  "tag": "E1",
+  "family": "evasive",
+  "rules": "MISSED",
+  "model": "detected",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK044-E1",
+  "tag": "E1",
+  "family": "evasive",
+  "rules": "MISSED",
+  "model": "detected",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK045-E1",
+  "tag": "E1",
+  "family": "evasive",
+  "rules": "before",
+  "model": "before",
+  "hybrid": "before"
+ },
+ {
+  "attack_id": "ATK046-E1",
+  "tag": "E1",
+  "family": "evasive",
+  "rules": "MISSED",
+  "model": "detected",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK047-E2",
+  "tag": "E2",
+  "family": "evasive",
+  "rules": "detected",
+  "model": "detected",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK048-E2",
+  "tag": "E2",
+  "family": "evasive",
+  "rules": "detected",
+  "model": "detected",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK049-E2",
+  "tag": "E2",
+  "family": "evasive",
+  "rules": "detected",
+  "model": "detected",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK050-E2",
+  "tag": "E2",
+  "family": "evasive",
+  "rules": "detected",
+  "model": "before",
+  "hybrid": "before"
+ },
+ {
+  "attack_id": "ATK051-E3",
+  "tag": "E3",
+  "family": "evasive",
+  "rules": "before",
+  "model": "before",
+  "hybrid": "before"
+ },
+ {
+  "attack_id": "ATK052-E3",
+  "tag": "E3",
+  "family": "evasive",
+  "rules": "detected",
+  "model": "before",
+  "hybrid": "before"
+ },
+ {
+  "attack_id": "ATK053-E3",
+  "tag": "E3",
+  "family": "evasive",
+  "rules": "detected",
+  "model": "before",
+  "hybrid": "before"
+ },
+ {
+  "attack_id": "ATK054-E3",
+  "tag": "E3",
+  "family": "evasive",
+  "rules": "before",
+  "model": "before",
+  "hybrid": "before"
+ },
+ {
+  "attack_id": "ATK055-E4",
+  "tag": "E4",
+  "family": "evasive",
+  "rules": "detected",
+  "model": "detected",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK056-E4",
+  "tag": "E4",
+  "family": "evasive",
+  "rules": "detected",
+  "model": "detected",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK057-E4",
+  "tag": "E4",
+  "family": "evasive",
+  "rules": "detected",
+  "model": "detected",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK058-E4",
+  "tag": "E4",
+  "family": "evasive",
+  "rules": "detected",
+  "model": "detected",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK059-R0",
+  "tag": "R0",
+  "family": "real",
+  "rules": "detected",
+  "model": "MISSED",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK060-R0",
+  "tag": "R0",
+  "family": "real",
+  "rules": "detected",
+  "model": "MISSED",
+  "hybrid": "detected"
+ },
+ {
+  "attack_id": "ATK061-R0",
+  "tag": "R0",
+  "family": "real",
+  "rules": "detected",
+  "model": "MISSED",
+  "hybrid": "detected"
+ }
+]

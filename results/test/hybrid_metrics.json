@@ -1,0 +1,66 @@
+{
+ "period": "test",
+ "alerts": 290,
+ "detection_rate": 1.0,
+ "detection_by_family": {
+  "classic": "16/16",
+  "evasive": "16/16",
+  "real": "3/3"
+ },
+ "detection_by_type": {
+  "A1": "4/4",
+  "A2": "4/4",
+  "A3": "4/4",
+  "A4": "4/4",
+  "E1": "4/4",
+  "E2": "4/4",
+  "E3": "4/4",
+  "E4": "4/4",
+  "R0": "3/3"
+ },
+ "median_time_to_detect_min": {
+  "A1": 9.2,
+  "A2": 15.0,
+  "A3": 11.9,
+  "A4": 0.0,
+  "E1": 112.6,
+  "E2": 23.1,
+  "E3": 49.5,
+  "E4": 0.0,
+  "R0": 1.4
+ },
+ "caught_before_compromise": "8/9",
+ "alert_precision": 0.885,
+ "false_alarms": 27,
+ "false_alarms_per_day": 2.7,
+ "false_alarm_causes": {
+  "N1": 17,
+  "N2": 2,
+  "N5": 5,
+  "N4": 1,
+  "normal": 2
+ },
+ "noise_alerts": 55,
+ "alerts_by_rule": {
+  "M-campaign:true": 71,
+  "R10:noise": 49,
+  "M-user:true": 22,
+  "R1:true": 21,
+  "R3:true": 18,
+  "R2:true": 17,
+  "R8:true": 15,
+  "R6:true": 13,
+  "R5:false_alarm": 12,
+  "R7:true": 12,
+  "R10:true": 8,
+  "R4:true": 6,
+  "R4:noise": 6,
+  "R5:true": 5,
+  "M-ip:false_alarm": 4,
+  "R1:false_alarm": 3,
+  "R4:false_alarm": 3,
+  "R7:false_alarm": 2,
+  "M-user:false_alarm": 2,
+  "M-campaign:false_alarm": 1
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "B": 2000,
+ "seed": 7,
+ "ci95": {
+  "rules": {
+   "classic_detection": [
+    1.0,
+    1.0
+   ],
+   "evasive_detection": [
+    0.6,
+    1.0
+   ],
+   "before_compromise": [
+    0.167,
+    0.875
+   ],
+   "fa_per_day": [
+    0.3,
+    4.2
+   ]
+  },
+  "model": {
+   "classic_detection": [
+    0.444,
+    0.917
+   ],
+   "evasive_detection": [
+    1.0,
+    1.0
+   ],
+   "before_compromise": [
+    0.333,
+    1.0
+   ],
+   "fa_per_day": [
+    0.1,
+    1.4
+   ]
+  },
+  "hybrid": {
+   "classic_detection": [
+    1.0,
+    1.0
+   ],
+   "evasive_detection": [
+    1.0,
+    1.0
+   ],
+   "before_compromise": [
+    0.625,
+    1.0
+   ],
+   "fa_per_day": [
+    0.4,
+    5.3
+   ]
+  },
+  "model-rules": {
+   "evasive_detection": [
+    0.0,
+    0.4
+   ],
+   "before_compromise": [
+    -0.4,
+    0.667
+   ],
+   "fa_per_day": [
+    -3.2,
+    0.1
+   ]
+  },
+  "hybrid-rules": {
+   "evasive_detection": [
+    0.0,
+    0.4
+   ],
+   "before_compromise": [
+    0.0,
+    0.7
+   ],
+   "fa_per_day": [
+    0.1,
+    1.4
+   ]
+  }
+ }
+}

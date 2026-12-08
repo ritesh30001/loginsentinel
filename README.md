@@ -2,7 +2,7 @@
 
 Detecting evasive SSH credential attacks: SIEM-style rules versus behavioural anomaly models, on real-calibrated SSH logs with labelled attacks.
 
-**Status:** Phases 1–4 of 6 done, and the models are frozen. See `docs/PLAN.md`, `docs/progress_report.md` (halfway) and `docs/phase4_report.md`.
+**Status:** Phases 1–5 of 6 done (test run complete, see `docs/phase5_report.md`). See `docs/PLAN.md`, `docs/progress_report.md` (halfway) and `docs/phase4_report.md`.
 
 ## Run
 

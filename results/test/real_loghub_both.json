@@ -1,0 +1,24 @@
+{
+ "rules": {
+  "alerts": 23,
+  "entities": 8
+ },
+ "model": {
+  "alerts": 1,
+  "entities": 1
+ },
+ "overlap_entities": 1,
+ "model_alerts": [
+  {
+   "rule": "M-user",
+   "technique": "anomaly",
+   "severity": "medium",
+   "entity_type": "user",
+   "entity": "root",
+   "start": "2016-12-10T07:00:00",
+   "end": "2016-12-10T11:59:59",
+   "score": 0.6862560226972895,
+   "detail": "n_fail=38, n=38, fail_ips_24h=4"
+  }
+ ]
+}
