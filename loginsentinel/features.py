@@ -100,6 +100,43 @@ def user_hour(attempts: list[Attempt], prof: Profiles) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def campaign_hour(attempts: list[Attempt], prof: Profiles, directory_users: set[str]) -> pd.DataFrame:
+    """Cross-IP view: one row per hour describing failures against REAL accounts from unknown IPs.
+
+    Built for distributed spraying, where every single IP looks harmless.
+    ``ips`` lists the unknown IPs that failed on real accounts that hour (the alert's entities).
+    """
+    by = defaultdict(list)
+    for a in attempts:
+        by[_hour(a.ts)].append(a)
+    rows = []
+    for h, seq in sorted(by.items()):
+        f = [a for a in seq if a.outcome in FAILED]
+        fv = [a for a in f if a.user in directory_users]
+        fvu = [a for a in fv if a.ip not in prof.known_ips]
+        rows.append({
+            "hour": h, "n_fail": len(f), "n_fail_ips": len({a.ip for a in f}),
+            "n_invalid": sum(a.outcome == "invalid_user" for a in seq),
+            "n_valid_users_failed": len({a.user for a in fv}),
+            "n_unknown_ips_on_valid": len({a.ip for a in fvu}),
+            "n_valid_users_from_unknown": len({a.user for a in fvu}),
+            "share_fail_on_valid": len(fv) / len(f) if f else 0.0,
+            "ips": ";".join(sorted({a.ip for a in fvu})),
+        })
+    return pd.DataFrame(rows)
+
+
+def _campaign_truth(df: pd.DataFrame, labels: list[dict]) -> pd.DataFrame:
+    ids = defaultdict(set)
+    for r in labels:
+        if r["label"] == "attack":
+            ids[(r["ip"], pd.Timestamp(r["ts"]).floor("h").to_pydatetime())].add(r["attack_id"])
+    df["y_attack_ids"] = [";".join(sorted(set().union(*[ids.get((ip, h), set()) for ip in ips.split(";") if ip])))
+                          if isinstance(ips, str) else "" for ips, h in zip(df["ips"], df["hour"])]
+    df["y_is_attack"] = (df["y_attack_ids"] != "").astype(int)
+    return df
+
+
 def _attach_truth(df: pd.DataFrame, key: str, labels: list[dict]) -> pd.DataFrame:
     truth = defaultdict(set)
     kinds = defaultdict(set)
@@ -130,6 +167,9 @@ def build_all(data: str = "data/generated", out: str = "data/features") -> dict:
             df = _attach_truth(df, key, labels)
             df.to_csv(Path(out) / f"{name}_{period}.csv", index=False)
             sizes[f"{name}_{period}"] = {"rows": len(df), "attack_rows": int(df["y_is_attack"].sum())}
+        df = _campaign_truth(campaign_hour(att, prof, directory_users), labels)
+        df.to_csv(Path(out) / f"campaign_hour_{period}.csv", index=False)
+        sizes[f"campaign_hour_{period}"] = {"rows": len(df), "attack_rows": int(df["y_is_attack"].sum())}
     return sizes
 
 

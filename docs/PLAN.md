@@ -18,9 +18,9 @@ Any of these may be refuted, and every outcome is reported.
 |---|---|---|
 | 1 | **Data foundation:** sshd log format and parser; real Loghub SSH sample (calibration and replay); DB-IP country look-up; simulated organisation (57 accounts, 30 days); internet background noise; 5 kinds of benign-but-unusual events | **Done** |
 | 2 | **Attack injection:** 4 classic + 4 evasive attack types + real-traffic replay, mapped to MITRE ATT&CK; labelled dataset split by time (baseline / dev / test) | **Done** |
-| 3 | **Features + rule baseline:** IP-hour and user-hour feature tables; 10 SIEM-style rules; behaviour profiles from baseline only; evaluation harness (detection per type, time to detect, caught before compromise, false alarms per day); dev results | **Done** ← *halfway* |
-| 4 | **Anomaly models:** Isolation Forest per entity view, trained on the baseline period; threshold tuning on dev; an extra cross-IP view for distributed spraying; freeze (creates `FROZEN`) | Next |
-| 5 | **Test evaluation:** single run on the test period; rules vs model vs hybrid; bootstrap 95% CIs; per-attack error analysis; rules and model on the real Loghub sample | |
+| 3 | **Features + rule baseline:** IP-hour and user-hour feature tables; 10 SIEM-style rules; behaviour profiles from baseline only; evaluation harness (detection per type, time to detect, caught before compromise, false alarms per day); dev results | **Done** (halfway) |
+| 4 | **Anomaly models:** Isolation Forest per entity view (IP, account, cross-IP campaign), trained on the baseline period; joint threshold tuning on dev within the rules' false-alarm budget; freeze (creates `FROZEN`) | **Done** |
+| 5 | **Test evaluation:** single run on the test period; rules vs model vs hybrid; bootstrap 95% CIs; per-attack error analysis; rules and model on the real Loghub sample | Next |
 | 6 | **Explain and present:** per-alert explanations (which features made it unusual), ATT&CK mapping, results dashboard, report, demo | |
 
 ## Protocol

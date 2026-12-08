@@ -41,16 +41,17 @@ def evaluate(alerts: list[dict], period: str, data: str = "data/generated") -> d
     alert_rows = []
     for al in alerts:
         s, e = _dt(al["start"]), _dt(al["end"])
+        ents = al["entity"].split(";") if al["entity_type"] == "ip_set" else [al["entity"]]
+        field = "users" if al["entity_type"] == "user" else "ips"
         matched = [a["attack_id"] for a in attacks
-                   if (al["entity"] in (a["ips"] if al["entity_type"] == "ip" else a["users"]))
-                   and s <= a["e"] and e >= a["s"]]
+                   if set(ents) & set(a[field]) and s <= a["e"] and e >= a["s"]]
         for m in matched:
             hit_times[m].append(e)
         if matched:
             kind, cause = "true", ",".join(matched)
         else:
-            src = by_ip if al["entity_type"] == "ip" else by_user
-            evs = [r for r in src.get(al["entity"], []) if s - timedelta(seconds=1) <= r["t"] <= e + timedelta(seconds=1)]
+            src = by_user if al["entity_type"] == "user" else by_ip
+            evs = [r for ent in ents for r in src.get(ent, []) if s - timedelta(seconds=1) <= r["t"] <= e + timedelta(seconds=1)]
             labs = Counter(r["label"] for r in evs)
             if evs and set(labs) <= {"noise"}:
                 kind, cause = "noise", "noise"

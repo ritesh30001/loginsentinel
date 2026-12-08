@@ -1,0 +1,66 @@
+{
+ "frozen": true,
+ "code_sha256": "d3df0b19e9f8a35a270654ddaa8b4aaa7a773341d8dec5a76e7483d349f5aea2",
+ "git_commit_before_freeze": "6fca89362e20626b83f34c6b4368de968b4df950",
+ "seed": 7,
+ "fa_budget_per_day": 1.2,
+ "views": {
+  "ip": {
+   "features": [
+    "n",
+    "n_fail",
+    "n_invalid",
+    "n_success",
+    "n_users",
+    "valid_user_share",
+    "fail_ratio",
+    "gap_mean_s",
+    "gap_std_s",
+    "gap_min_s",
+    "ip_known",
+    "org_country",
+    "fail_hours_24h"
+   ],
+   "threshold": 0.7231657828111628,
+   "enabled": true,
+   "dev_quantile": 0.986
+  },
+  "user": {
+   "features": [
+    "known_user",
+    "n",
+    "n_fail",
+    "n_success",
+    "n_ips",
+    "n_new_ips",
+    "new_country",
+    "max_speed_kmh",
+    "hour_outside_typical",
+    "weekend",
+    "fail_ips_24h",
+    "role_admin"
+   ],
+   "threshold": 0.6840241913465487,
+   "enabled": true,
+   "dev_quantile": 0.9734
+  },
+  "campaign": {
+   "features": [
+    "n_fail",
+    "n_fail_ips",
+    "n_invalid",
+    "n_valid_users_failed",
+    "n_unknown_ips_on_valid",
+    "n_valid_users_from_unknown",
+    "share_fail_on_valid"
+   ],
+   "threshold": 0.587392820703162,
+   "enabled": true,
+   "dev_quantile": 0.5
+  }
+ },
+ "dev_tuning_result": {
+  "detection_rate": 0.731,
+  "false_alarms_per_day": 1.0
+ }
+}

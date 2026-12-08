@@ -2,7 +2,7 @@
 
 Detecting evasive SSH credential attacks: SIEM-style rules versus behavioural anomaly models, on real-calibrated SSH logs with labelled attacks.
 
-**Status:** halfway (Phases 1–3 of 6 done). See `docs/PLAN.md` and `docs/progress_report.md`.
+**Status:** Phases 1–4 of 6 done, and the models are frozen. See `docs/PLAN.md`, `docs/progress_report.md` (halfway) and `docs/phase4_report.md`.
 
 ## Run
 
@@ -10,7 +10,8 @@ Detecting evasive SSH credential attacks: SIEM-style rules versus behavioural an
 python -m venv .venv && source .venv/bin/activate      # Python 3.11+
 pip install -r requirements.txt
 python scripts/run_halfway.py                          # dataset -> features -> rules on baseline + dev (~20 s)
-python -m pytest -q                                    # 11 tests
+python scripts/run_phase4.py                           # train on baseline, tune on dev, freeze, compare (~20 s)
+python -m pytest -q                                    # 16 tests
 ```
 
 No services, GPU or internet needed. Everything runs offline from the files in `data/`.
@@ -33,6 +34,8 @@ loginsentinel/
   rules.py       R1-R10 rule baseline
   features.py    feature tables for Phase 4
   evaluate.py    alert -> attack matching and metrics
+  model.py       Isolation Forest per view (ip / user / campaign), joint tuning, freeze
+models/                           frozen models; FROZEN = manifest (thresholds, features, code hash)
 results/                          alerts + metrics per period, real-sample results
 docs/                             plan, attack catalogue, progress report
 ```
