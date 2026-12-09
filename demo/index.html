@@ -1,0 +1,269 @@
+<title>LoginSentinel Replay</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: SOC-console replay — controls + live counters on top, timeline lanes in the middle, alert feed beside detail */
+:root{
+  --bg:#f4f6f8;--panel:#ffffff;--fg:#17212b;--muted:#5d6b78;--line:#dde3e9;--soft:#eef2f5;
+  --rules:#c27a12;--model:#1b7f8c;--hit:#2f8a4c;--miss:#c0392b;--comp:#8a2be2;
+  --classic:#7a8794;--evasive:#d0566c;--real:#4b6cb7;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f151b;--panel:#16202a;--fg:#e4eaf0;--muted:#93a1ae;--line:#26323e;--soft:#1c2834;
+  --rules:#e6a23c;--model:#3cc1cf;--hit:#55c27a;--miss:#ef6b5b;--comp:#b77cff;
+  --classic:#8d9aa7;--evasive:#ef7d92;--real:#7b97e0;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f151b;--panel:#16202a;--fg:#e4eaf0;--muted:#93a1ae;--line:#26323e;--soft:#1c2834;
+  --rules:#e6a23c;--model:#3cc1cf;--hit:#55c27a;--miss:#ef6b5b;--comp:#b77cff;
+  --classic:#8d9aa7;--evasive:#ef7d92;--real:#7b97e0;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px}
+.wrap{max-width:1240px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+h1{font-size:24px;margin:0;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0;max-width:72ch}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.panel h2{font-size:13px;font-weight:600;margin:0 0 10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button,select{font:inherit;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,.lane:focus-visible{outline:2px solid var(--model);outline-offset:2px}
+#play{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:600;min-width:96px}
+#scrub{flex:1;min-width:160px;accent-color:var(--model)}
+#clock{font-family:var(--mono);font-size:15px;font-variant-numeric:tabular-nums;min-width:150px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kpi .v{font-family:var(--mono);font-size:26px;font-variant-numeric:tabular-nums;margin-top:4px}
+.kpi .v small{font-size:13px;color:var(--muted)}
+.kpi .bar{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);margin-top:4px}
+.kpi .bar b{margin-left:auto;font-family:var(--mono);color:var(--fg);font-size:15px;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);font-weight:400}
+.scroll{overflow-x:auto}
+svg text{fill:var(--muted);font-family:var(--mono);font-size:10px}
+.lane{cursor:pointer}.lane:hover rect.bg,.lane.sel rect.bg{fill:var(--soft)}
+#feed{list-style:none;margin:0;padding:0;max-height:520px;overflow:auto;display:grid;gap:6px}
+#feed li{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:6px;padding:7px 10px;font-size:12.5px;display:grid;gap:2px;overflow-wrap:anywhere}
+#feed li.rules{border-left-color:var(--rules)}#feed li.model{border-left-color:var(--model)}
+#feed .top{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:11.5px}
+.pill{font-family:var(--mono);font-size:10.5px;padding:1px 7px;border-radius:10px;white-space:nowrap}
+.pill.true{background:color-mix(in srgb,var(--hit) 18%,transparent);color:var(--hit)}
+.pill.false_alarm{background:color-mix(in srgb,var(--miss) 18%,transparent);color:var(--miss)}
+.pill.noise{background:var(--soft);color:var(--muted)}
+.chips{display:flex;gap:6px}.chips button{padding:3px 10px;font-size:12px}
+.chips button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+#detail{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+#detail dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 10px;font-size:13px}
+#detail dt{color:var(--muted)}#detail dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.out div{border:1px solid var(--line);border-radius:6px;padding:8px;text-align:center;font-size:12px}
+.out b{display:block;font-family:var(--mono);font-size:12px;margin:2px 0}
+table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:11.5px}
+td,th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--muted);font-weight:500}
+.ok{color:var(--hit)}.bad{color:var(--miss)}
+.score{font-family:var(--sans);font-size:13px}.score td,.score th{white-space:normal;padding:6px 8px}
+.score td:not(:first-child),.score th:not(:first-child){text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+footer{color:var(--muted);font-size:12px;max-width:100ch}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="tag">LoginSentinel · held-out test period · Nov 21–30, 2026</div>
+  <h1>Watch rules and the model defend the server</h1>
+  <p class="sub">A replay of the one-time test run: 8,506 SSH login events, 35 attacks, 290 alerts. Press play to see each detector raise alerts as the attacks happen. Click an attack lane to see its details.</p>
+</header>
+
+<section class="panel ctrl" aria-label="Replay controls">
+  <button id="play" type="button">▶ Play</button>
+  <select id="speed" aria-label="Replay speed"><option value="2">1 day per 5 s</option><option value="6" selected>1 day per 1.7 s</option><option value="20">1 day per 0.5 s</option></select>
+  <input id="scrub" type="range" min="0" max="1000" value="1000" aria-label="Replay time">
+  <span id="clock"></span>
+</section>
+
+<section class="kpis" id="kpis" aria-live="polite"></section>
+
+<section class="panel">
+  <h2>Login traffic per hour <span class="legend"><span><i class="dot" style="background:var(--line)"></i> normal staff</span><span><i class="dot" style="background:var(--muted)"></i> internet noise</span><span><i class="dot" style="background:var(--evasive)"></i> attack</span></span></h2>
+  <div class="scroll"><svg id="traffic" width="100%" height="110" role="img" aria-label="Hourly login events"></svg></div>
+</section>
+
+<div class="grid2">
+  <section class="panel">
+    <h2>35 attacks, one lane each
+      <span class="legend"><span style="color:var(--rules)">▲ rules first alert</span><span style="color:var(--model)">● model first alert</span><span style="color:var(--comp)">✕ attacker logged in</span></span></h2>
+    <div class="legend" style="margin:-4px 0 8px"><span style="color:var(--classic)">■ classic A1–A4</span><span style="color:var(--evasive)">■ evasive E1–E4</span><span style="color:var(--real)">■ real replay R0</span></div>
+    <div class="scroll"><svg id="lanes" width="100%" role="img" aria-label="Attack timeline"></svg></div>
+  </section>
+  <aside class="panel">
+    <div id="detail" hidden></div>
+    <h2>Alert feed <span class="chips" role="group" aria-label="Filter alerts"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="rules" aria-pressed="false">Rules</button><button type="button" data-f="model" aria-pressed="false">Model</button></span></h2>
+    <ul id="feed"></ul>
+  </aside>
+</div>
+
+<section class="panel">
+  <h2>Final scorecard <span class="tag">results/test/comparison_test.json</span></h2>
+  <div class="scroll"><table class="score" id="score"></table></div>
+</section>
+
+<footer>Simulated organisation of 57 accounts, calibrated on the public Loghub OpenSSH log. Models and thresholds were frozen (FROZEN manifest, seed 7) before this period was scored, once. “Internet noise” alerts fire on untargeted scanning; “false alarms” fire on harmless staff behaviour. The live counters count alerts up to the replay time; the scorecard holds the official end-of-run figures.</footer>
+</div>
+
+<script>
+const T0 = Date.parse("2026-11-21T00:00:00Z"), T1 = Date.parse("2026-12-01T00:00:00Z"), DAY = 864e5;
+const ts = s => Date.parse(s.slice(0,19) + "Z");
+const fmt = t => new Date(t).toISOString().slice(5,16).replace("T"," ");
+const famColor = {classic:"var(--classic)", evasive:"var(--evasive)", real:"var(--real)"};
+const dur = m => m < 60 ? Math.round(m) + " min" : m < 1440 ? (m/60).toFixed(1) + " h" : (m/1440).toFixed(1) + " days";
+let D, now = T1, playing = false, filter = "all", sel = null, last = 0;
+
+fetch("data.json").then(r => r.json()).then(d => { D = d; prep(); drawTraffic(); drawLanes(); score(); render(); })
+  .catch(() => { document.getElementById("kpis").textContent = "Could not load data.json."; });
+
+function prep(){
+  D.alerts.forEach(a => a.ts = ts(a.t));
+  D.attacks.forEach(k => {
+    k.s = ts(k.start); k.e = ts(k.end); k.c = k.comp ? ts(k.comp) : null;
+    for (const det of ["rules","model"]) {
+      const f = D.alerts.find(a => a.det === det && a.atk.includes(k.id));
+      k[det] = f ? f.ts : null;
+    }
+  });
+}
+
+function drawTraffic(){
+  const svg = document.getElementById("traffic"), W = 1000, H = 110, pb = 16;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio","none");
+  const max = Math.max(...D.hours.map(h => h[1]+h[2]+h[3]));
+  const x = t => (t - T0) / (T1 - T0) * W, y = v => (H - pb) - v / max * (H - pb - 6);
+  let s = "";
+  for (const [hr, n, z, a] of D.hours) {
+    const t = ts(hr + ":00:00"), w = W / 240 - .4;
+    s += `<rect x="${x(t)}" y="${y(n)}" width="${w}" height="${(H-pb)-y(n)}" fill="var(--line)"/>`;
+    s += `<rect x="${x(t)}" y="${y(n+z)}" width="${w}" height="${y(n)-y(n+z)}" fill="var(--muted)" opacity=".55"/>`;
+    if (a) s += `<rect x="${x(t)}" y="${y(n+z+a)}" width="${w}" height="${y(n+z)-y(n+z+a)}" fill="var(--evasive)"/>`;
+  }
+  for (let d = 0; d < 10; d++) s += `<text x="${x(T0+d*DAY)+2}" y="${H-3}">Nov ${21+d}</text>`;
+  s += `<rect id="shade" y="0" height="${H-pb}" fill="var(--panel)" opacity=".8"/><line id="cur" y1="0" y2="${H-pb}" stroke="var(--fg)" stroke-width="1.5"/>`;
+  svg.innerHTML = s;
+}
+
+function drawLanes(){
+  const svg = document.getElementById("lanes"), L = 92, W = 1000, rh = 16, top = 16, H = top + D.attacks.length*rh + 4;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.minWidth = "640px";
+  const x = t => L + (t - T0) / (T1 - T0) * (W - L - 8);
+  let s = "";
+  for (let d = 0; d <= 10; d++) s += `<line x1="${x(T0+d*DAY)}" x2="${x(T0+d*DAY)}" y1="${top-4}" y2="${H}" stroke="var(--line)"/>` + (d<10?`<text x="${x(T0+d*DAY)+3}" y="10">Nov ${21+d}</text>`:"");
+  D.attacks.forEach((k,i) => {
+    const y = top + i*rh, xs = x(k.s), w = Math.max(3, x(k.e) - xs);
+    s += `<g class="lane" data-i="${i}" tabindex="0" role="button" aria-label="${k.id} ${k.name}">
+      <rect class="bg" x="0" y="${y}" width="${W}" height="${rh}" fill="transparent"/>
+      <text x="4" y="${y+11.5}" style="fill:${famColor[k.fam]}">${k.tag} #${k.id.slice(3,6)}</text>
+      <rect class="ab" x="${xs}" y="${y+4}" width="${w}" height="${rh-8}" rx="2" fill="${famColor[k.fam]}"/>
+      ${k.rules ? `<path class="mk" data-t="${k.rules}" d="M${x(k.rules)} ${y+2} l4.5 8 h-9z" fill="var(--rules)"/>` : ""}
+      ${k.model ? `<circle class="mk" data-t="${k.model}" cx="${x(k.model)}" cy="${y+rh/2}" r="4" fill="var(--model)"/>` : ""}
+      ${k.c ? `<text class="mk" data-t="${k.c}" x="${x(k.c)-4}" y="${y+12}" style="fill:var(--comp);font-size:12px;font-weight:600">✕</text>` : ""}
+    </g>`;
+  });
+  s += `<line id="cur2" y1="${top-4}" y2="${H}" stroke="var(--fg)" stroke-width="1.5"/>`;
+  svg.innerHTML = s;
+  svg.querySelectorAll(".lane").forEach(g => {
+    const go = () => pick(+g.dataset.i);
+    g.addEventListener("click", go);
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+  D._lx = x;
+}
+
+function counts(det){
+  const al = D.alerts.filter(a => a.det === det && a.ts <= now);
+  const caught = new Set(al.flatMap(a => a.atk));
+  const started = D.attacks.filter(k => k.s <= now), ev = started.filter(k => k.fam === "evasive");
+  return { caught: started.filter(k => caught.has(k.id)).length, started: started.length,
+           ev: ev.filter(k => caught.has(k.id)).length, evN: ev.length,
+           fa: al.filter(a => a.result === "false_alarm").length };
+}
+
+function render(){
+  if (!D) return;
+  document.getElementById("clock").textContent = now >= T1 ? "Nov 30 24:00 · end" : fmt(now);
+  document.getElementById("scrub").value = Math.round((now - T0) / (T1 - T0) * 1000);
+  const days = Math.max((now - T0) / DAY, 1/24), r = counts("rules"), m = counts("model");
+  const both = new Set(D.alerts.filter(a => a.ts <= now).flatMap(a => a.atk));
+  const st = D.attacks.filter(k => k.s <= now), comp = st.filter(k => k.c && k.c <= now).length;
+  const card = (lbl, rv, mv, note) => `<div class="panel kpi"><div class="tag">${lbl}</div>
+     <div class="bar"><i class="dot" style="background:var(--rules)"></i>Rules <b>${rv}</b></div>
+     <div class="bar"><i class="dot" style="background:var(--model)"></i>Model <b>${mv}</b></div>
+     ${note ? `<div class="bar">${note}</div>` : ""}</div>`;
+  document.getElementById("kpis").innerHTML =
+    `<div class="panel kpi"><div class="tag">Attacks so far</div><div class="v">${st.length}<small> / 35</small></div><div class="bar">${comp} reached a successful login</div></div>` +
+    card("Attacks detected", `${r.caught}/${r.started}`, `${m.caught}/${m.started}`, `Both together: ${st.filter(k=>both.has(k.id)).length}/${st.length}`) +
+    card("Evasive attacks detected", `${r.ev}/${r.evN}`, `${m.ev}/${m.evN}`) +
+    card("False alarms per day", (r.fa/days).toFixed(1), (m.fa/days).toFixed(1), `${r.fa} vs ${m.fa} alerts on staff behaviour`);
+  const x = (now - T0) / (T1 - T0) * 1000;
+  const sh = document.getElementById("shade"); sh.setAttribute("x", x); sh.setAttribute("width", Math.max(0, 1000 - x));
+  const c = document.getElementById("cur"); c.setAttribute("x1", x); c.setAttribute("x2", x);
+  const lx = D._lx(now), c2 = document.getElementById("cur2"); c2.setAttribute("x1", lx); c2.setAttribute("x2", lx);
+  document.querySelectorAll("#lanes .mk").forEach(e => e.style.visibility = +e.dataset.t <= now ? "visible" : "hidden");
+  document.querySelectorAll("#lanes .lane").forEach(g => g.querySelector(".ab").style.opacity = D.attacks[g.dataset.i].s <= now ? 1 : .18);
+  feed();
+}
+
+function feed(){
+  const list = D.alerts.filter(a => a.ts <= now && (filter === "all" || a.det === filter)).slice(-60).reverse();
+  document.getElementById("feed").innerHTML = list.length ? list.map(a => `<li class="${a.det}">
+    <div class="top"><span>${fmt(a.ts)} · ${a.det === "rules" ? "Rule " + a.rule : a.rule.replace("M-","Model: ")}</span>
+    <span class="pill ${a.result}">${a.result === "true" ? "attack " + a.atk.map(s => s.split("-")[1]).join(",") : a.result === "noise" ? "internet noise" : "false alarm"}</span></div>
+    <div>${a.detail}</div>${a.result === "false_alarm" && a.why ? `<div style="color:var(--muted)">Cause: ${a.why}</div>` : ""}</li>`).join("")
+    : `<li>No alerts yet. Press play.</li>`;
+}
+
+function pick(i){
+  sel = i; const k = D.attacks[i], el = document.getElementById("detail");
+  document.querySelectorAll("#lanes .lane").forEach(g => g.classList.toggle("sel", +g.dataset.i === i));
+  const ttd = t => t && t <= now ? dur((t - k.s) / 6e4) : "—";
+  const before = t => !k.c || !t || t > now ? "" : t <= k.c ? `<br><span class="ok">before login</span>` : `<br><span class="bad">after login</span>`;
+  const shown = d => k[d] && k[d] <= now;
+  el.hidden = false;
+  el.innerHTML = `<h2>${k.id} · ${k.name} <button type="button" id="close" aria-label="Close details">×</button></h2>
+   <dl><dt>Family</dt><dd style="color:${famColor[k.fam]}">${k.fam}</dd><dt>ATT&amp;CK</dt><dd>${k.tech}</dd>
+   <dt>Window</dt><dd>${fmt(k.s)} → ${fmt(k.e)}</dd><dt>Attempts</dt><dd>${k.n} from ${k.ips} IP${k.ips > 1 ? "s" : ""}</dd>
+   <dt>Targets</dt><dd>${k.users.join(", ")}</dd><dt>Outcome</dt><dd>${k.c ? `<span style="color:var(--comp)">logged in at ${fmt(k.c)}</span>` : "never got in"}</dd></dl>
+   <div class="out">${["rules","model"].map(d => `<div>${d[0].toUpperCase()+d.slice(1)}<b class="${shown(d) ? "ok" : "bad"}">${shown(d) ? "detected" : now >= T1 ? "missed" : "not yet"}</b><span style="color:var(--muted)">${ttd(k[d])}${before(k[d])}</span></div>`).join("")}
+     <div>Both<b class="${k.out.hybrid === "detected" ? "ok" : "bad"}">${k.out.hybrid === "detected" ? "detected" : "missed"}</b><span style="color:var(--muted)">final result</span></div></div>
+   <div class="tag" style="margin-bottom:4px">First ${k.ev.length} log events of this attack</div>
+   <div style="max-height:180px;overflow:auto"><table><tr><th>time</th><th>ip</th><th>user</th><th>result</th></tr>
+   ${k.ev.map(e => `<tr><td>${e[0].slice(5,19).replace("T"," ")}</td><td>${e[1]}</td><td>${e[2]}</td><td class="${e[3] === "success" ? "bad" : ""}">${e[3]}</td></tr>`).join("")}</table></div>`;
+  document.getElementById("close").onclick = () => { el.hidden = true; sel = null; document.querySelectorAll(".lane.sel").forEach(g => g.classList.remove("sel")); };
+}
+
+function score(){
+  const M = D.metrics, f = (d, k) => M[d] ? M[d][k] : "—", fam = (d, k) => M[d] ? M[d].detection_by_family[k] : "—";
+  const rows = [["Classic attacks detected", d => fam(d,"classic")], ["Evasive attacks detected", d => fam(d,"evasive")],
+    ["Real brute-force replays detected", d => fam(d,"real")], ["Caught before the attacker logged in", d => f(d,"caught_before_compromise")],
+    ["False alarms per day", d => f(d,"false_alarms_per_day")], ["Alert precision", d => f(d,"alert_precision")]];
+  document.getElementById("score").innerHTML = `<tr><th>Measure</th><th style="color:var(--rules)">Rules</th><th style="color:var(--model)">Model</th><th>Both</th></tr>` +
+    rows.map(([l, g]) => `<tr><td>${l}</td><td>${g("rules")}</td><td>${g("model")}</td><td>${g("hybrid")}</td></tr>`).join("");
+}
+
+function tick(t){
+  if (!playing) return;
+  const dt = last ? t - last : 0; last = t;
+  now = Math.min(T1, now + dt / 1000 * DAY * (+document.getElementById("speed").value) / 10);
+  render(); if (sel !== null) pick(sel);
+  if (now >= T1) { playing = false; setBtn(); return; }
+  requestAnimationFrame(tick);
+}
+function setBtn(){ document.getElementById("play").textContent = playing ? "❚❚ Pause" : now >= T1 ? "↺ Replay" : "▶ Play"; }
+document.getElementById("play").onclick = () => {
+  if (!D) return;
+  if (!playing && now >= T1) now = T0;
+  playing = !playing; last = 0; setBtn(); if (playing) requestAnimationFrame(tick);
+};
+document.getElementById("scrub").oninput = e => { now = T0 + e.target.value / 1000 * (T1 - T0); render(); setBtn(); if (sel !== null) pick(sel); };
+document.querySelectorAll(".chips button").forEach(b => b.onclick = () => {
+  filter = b.dataset.f; document.querySelectorAll(".chips button").forEach(x => x.setAttribute("aria-pressed", x === b)); feed();
+});
+setBtn();
+</script>
